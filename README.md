@@ -203,8 +203,10 @@ no llevarte sorpresas:
 
 ## 5. Dar acceso al evaluador (obligatorio)
 
-Para poder calificar tu despliegue y destruirlo al terminar, el evaluador necesita entrar a **tu proyecto de
-Google Cloud**. Eres tú quien se lo concede, **con Terraform** y dentro de la carpeta `terraform/`.
+Para poder calificar tu despliegue, levantarlo con `terraform apply` desde tu repositorio y destruirlo al
+terminar, el evaluador necesita entrar a **tu proyecto de Google Cloud**. Eres tú quien se lo concede:
+`viewer` y `projectDeleter` **con Terraform**, dentro de la carpeta `terraform/`; `owner` **a mano**, desde la
+consola de Google Cloud (IAM), porque el evaluador lo necesita antes de poder ejecutar tu Terraform.
 
 **La cuenta del evaluador** (cópiala, no la teclees):
 
@@ -214,16 +216,17 @@ vdrestrepot@unal.edu.co
 
 En IAM se escribe como miembro de tipo usuario: `user:vdrestrepot@unal.edu.co`.
 
-**Los roles que debes concederle, y solo estos dos:**
+**Los roles que debes concederle, y solo estos tres:**
 
 | Rol | Para qué lo necesita |
 |---|---|
 | `roles/viewer` | Leer la configuración de tu infraestructura y tu *state*, para comprobar lo que hiciste. |
 | `roles/resourcemanager.projectDeleter` | Borrar el proyecto completo cuando termine la evaluación. |
+| `roles/owner` (a mano, no con Terraform) | Ejecutar `terraform apply` con tu repositorio para levantar la infraestructura cuando el evaluador la califique, y `terraform destroy` al terminar. Con `roles/editor` no alcanza: tu Terraform también crea permisos de acceso. |
 
 **Lo que NO debes darle:**
 
-- Ningún otro rol, y menos `roles/owner` o `roles/editor`.
+- Ningún otro rol, y menos `roles/editor`: el único rol amplio es `roles/owner`, y solo para el evaluador.
 - Acceso para leer secretos en Secret Manager (`roles/secretmanager.secretAccessor`). El evaluador comprueba
   que tus secretos existen y tienen valor, pero **nunca necesita leerlos**.
 
@@ -231,7 +234,7 @@ En IAM se escribe como miembro de tipo usuario: `user:vdrestrepot@unal.edu.co`.
 > puede guardar en texto plano los valores que Terraform genera (contraseñas, por ejemplo). Por eso el bucket
 > del *state* nunca debe ser público, y por eso es importante entender qué guarda cada recurso.
 
-**Cómo comprobar que lo hiciste bien.** Este comando debe mostrar exactamente esos dos roles, ni más ni menos:
+**Cómo comprobar que lo hiciste bien.** Este comando debe mostrar exactamente esos tres roles, ni más ni menos:
 
 ```text
 gcloud projects get-iam-policy TU_PROYECTO --flatten="bindings[].members" --filter="bindings.members:vdrestrepot@unal.edu.co" --format="value(bindings.role)"
@@ -320,7 +323,7 @@ cumple los requisitos.
 | Secretos en Secret Manager y en uso | Existen, tienen una versión habilitada y el servicio los recibe como secreto, no como texto plano | 15 |
 | Todo en Terraform | `terraform/` con los recursos y *state* remoto en Cloud Storage con lo que existe en el proyecto | 15 |
 | Pipeline | Existe en `.github/workflows/`, revisa estilo, vulnerabilidades y construcción, y su última ejecución en `main` está en verde | 15 |
-| Acceso del evaluador y entrega | Exactamente los dos roles de la sección 5 y `ENTREGA.yaml` completo | 10 |
+| Acceso del evaluador y entrega | Exactamente los tres roles de la sección 5 y `ENTREGA.yaml` completo | 10 |
 | **Total** | | **100** |
 
 La forma exacta de comprobar cada criterio puede variar según los servicios que elijas, pero el criterio es el
