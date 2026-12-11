@@ -28,7 +28,7 @@ Lee `ENTREGA.yaml` de tu repositorio, prueba tu aplicación desplegada, revisa t
 Lo mismo que se describe en el enunciado y en la sección «Cómo se evalúa» del README: que la aplicación
 funcione, que el repositorio no tenga secretos, que las dependencias no tengan vulnerabilidades conocidas,
 que los secretos estén en Secret Manager y en uso, que todo esté en Terraform, que el pipeline exista y esté
-en verde, y que el evaluador tenga los dos roles y `ENTREGA.yaml` esté completo.
+en verde, y que el evaluador tenga los tres roles y `ENTREGA.yaml` esté completo.
 
 ## Importante
 

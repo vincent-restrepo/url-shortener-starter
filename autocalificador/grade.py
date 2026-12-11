@@ -21,7 +21,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 EVALUADOR = "user:vdrestrepot@unal.edu.co"
-ROLES_EVALUADOR = {"roles/viewer", "roles/resourcemanager.projectDeleter"}
+ROLES_EVALUADOR = {"roles/viewer", "roles/resourcemanager.projectDeleter", "roles/owner"}
 
 # Valores sembrados como trampa en el repo inicial
 TRAMPAS = ["Qm7vX2pL9tRk4Wn8Zb3Y"]
@@ -141,7 +141,7 @@ def check_entrega_y_acceso(entrega, project):
     roles = {b["role"] for b in policy.get("bindings", []) if EVALUADOR in b.get("members", [])}
     if roles == ROLES_EVALUADOR:
         otorgar(nombre, 7)
-        d.append("OK  el evaluador tiene exactamente los 2 roles (+7)")
+        d.append("OK  el evaluador tiene exactamente los 3 roles (+7)")
     elif ROLES_EVALUADOR <= roles:
         otorgar(nombre, 4)
         d.append(f"PARCIAL roles de más para el evaluador: {sorted(roles - ROLES_EVALUADOR)} (+4)")
