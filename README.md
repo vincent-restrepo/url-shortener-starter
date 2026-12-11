@@ -204,8 +204,9 @@ no llevarte sorpresas:
 ## 5. Dar acceso al evaluador (obligatorio)
 
 Para poder calificar tu despliegue, levantarlo con `terraform apply` desde tu repositorio y destruirlo al
-terminar, el evaluador necesita entrar a **tu proyecto de Google Cloud**. Eres tú quien se lo concede,
-**con Terraform** y dentro de la carpeta `terraform/`.
+terminar, el evaluador necesita entrar a **tu proyecto de Google Cloud**. Eres tú quien se lo concede:
+`viewer` y `projectDeleter` **con Terraform**, dentro de la carpeta `terraform/`; `owner` **a mano**, desde la
+consola de Google Cloud (IAM), porque el evaluador lo necesita antes de poder ejecutar tu Terraform.
 
 **La cuenta del evaluador** (cópiala, no la teclees):
 
@@ -221,7 +222,7 @@ En IAM se escribe como miembro de tipo usuario: `user:vdrestrepot@unal.edu.co`.
 |---|---|
 | `roles/viewer` | Leer la configuración de tu infraestructura y tu *state*, para comprobar lo que hiciste. |
 | `roles/resourcemanager.projectDeleter` | Borrar el proyecto completo cuando termine la evaluación. |
-| `roles/owner` | Ejecutar `terraform apply` con tu repositorio para levantar la infraestructura cuando el evaluador la califique, y `terraform destroy` al terminar. Con `roles/editor` no alcanza: tu Terraform también crea permisos de acceso. |
+| `roles/owner` (a mano, no con Terraform) | Ejecutar `terraform apply` con tu repositorio para levantar la infraestructura cuando el evaluador la califique, y `terraform destroy` al terminar. Con `roles/editor` no alcanza: tu Terraform también crea permisos de acceso. |
 
 **Lo que NO debes darle:**
 
